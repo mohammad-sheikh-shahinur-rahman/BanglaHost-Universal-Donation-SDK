@@ -36,6 +36,12 @@
 
 ### .NET 8 / WPF
 
+Install from **GitHub Packages** (`https://nuget.pkg.github.com/mohammad-sheikh-shahinur-rahman/index.json`):
+
+```powershell
+dotnet add package BanglaHost.Donation.Wpf --version 1.0.0
+```
+
 ```csharp
 using BanglaHost.Donation.Core;
 using BanglaHost.Donation.Wpf;

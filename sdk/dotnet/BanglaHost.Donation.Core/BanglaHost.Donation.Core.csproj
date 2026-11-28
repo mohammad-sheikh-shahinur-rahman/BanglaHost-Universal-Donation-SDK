@@ -9,7 +9,14 @@
     <Authors>BanglaHost</Authors>
     <Description>Core domain, security validation, configuration migration, and provider abstraction for BanglaHost Universal Donation SDK.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/mohammad-sheikh-shahinur-rahman/BanglaHost-Universal-Donation-SDK</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/mohammad-sheikh-shahinur-rahman/BanglaHost-Universal-Donation-SDK</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 </Project>

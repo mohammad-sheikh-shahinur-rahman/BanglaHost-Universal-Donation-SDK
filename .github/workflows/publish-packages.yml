@@ -1,0 +1,43 @@
+name: Publish NuGet Packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-nuget:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Test and Pack NuGet packages
+        working-directory: sdk/dotnet
+        run: |
+          dotnet test BanglaHost.Donation.slnx -c Release
+          dotnet pack BanglaHost.Donation.Core/BanglaHost.Donation.Core.csproj -c Release --no-build -o ./nupkg
+          dotnet pack BanglaHost.Donation.Wpf/BanglaHost.Donation.Wpf.csproj -c Release --no-build -o ./nupkg
+
+      - name: Configure GitHub Packages NuGet source
+        run: |
+          dotnet nuget add source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" `
+            --name github `
+            --username "${{ github.actor }}" `
+            --password "${{ secrets.GITHUB_TOKEN }}" `
+            --store-password-in-clear-text
+
+      - name: Push packages to GitHub Packages
+        working-directory: sdk/dotnet
+        run: |
+          dotnet nuget push "./nupkg/*.nupkg" --source github --skip-duplicate

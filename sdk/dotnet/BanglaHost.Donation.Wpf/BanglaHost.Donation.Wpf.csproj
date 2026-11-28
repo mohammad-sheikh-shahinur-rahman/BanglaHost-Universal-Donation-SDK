@@ -10,10 +10,15 @@
     <Authors>BanglaHost</Authors>
     <Description>Reusable High-DPI Light/Dark WPF Support Developer dialog and static SDK facade for BanglaHost Windows applications.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/mohammad-sheikh-shahinur-rahman/BanglaHost-Universal-Donation-SDK</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/mohammad-sheikh-shahinur-rahman/BanglaHost-Universal-Donation-SDK</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\BanglaHost.Donation.Core\BanglaHost.Donation.Core.csproj" />
+    <None Include="..\..\..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 </Project>
