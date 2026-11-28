@@ -40,4 +40,8 @@ jobs:
       - name: Push packages to GitHub Packages
         working-directory: sdk/dotnet
         run: |
-          dotnet nuget push "./nupkg/*.nupkg" --source github --skip-duplicate
+          Get-ChildItem -Path "./nupkg" -Filter "*.nupkg" | ForEach-Object {
+            Write-Host "Publishing $($_.Name)..."
+            dotnet nuget push $_.FullName --source github --api-key "${{ secrets.GITHUB_TOKEN }}" --skip-duplicate
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
