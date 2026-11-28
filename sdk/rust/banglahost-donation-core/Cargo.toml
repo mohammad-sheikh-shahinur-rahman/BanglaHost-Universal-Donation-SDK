@@ -1,0 +1,11 @@
+[package]
+name = "banglahost-donation-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Core domain, validation, provider abstraction, security, and checkout engine for BanglaHost Universal Donation SDK."
+
+[lib]
+name = "banglahost_donation_core"
+path = "src/lib.rs"

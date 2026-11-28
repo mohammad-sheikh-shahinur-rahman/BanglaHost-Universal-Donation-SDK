@@ -1,0 +1,11 @@
+[package]
+name = "banglahost-sample-rust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Sample Windows host application demonstrating BanglaHost Universal Donation SDK in Rust."
+
+[dependencies]
+banglahost-donation-core = { path = "../banglahost-donation-core" }
+banglahost-donation-win32 = { path = "../banglahost-donation-win32" }

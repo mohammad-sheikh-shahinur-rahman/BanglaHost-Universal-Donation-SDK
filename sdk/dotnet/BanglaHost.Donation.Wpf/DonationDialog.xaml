@@ -1,0 +1,337 @@
+<Window x:Class="BanglaHost.Donation.Wpf.DonationDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding BrandName, StringFormat='Support {0}'}"
+        Width="540"
+        SizeToContent="Height"
+        MinWidth="420"
+        MaxWidth="680"
+        ResizeMode="CanResizeWithGrip"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource DialogBackgroundBrush}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        FontFamily="Segoe UI"
+        FontSize="13.5"
+        KeyboardNavigation.TabNavigation="Cycle"
+        AutomationProperties.Name="Support Developer Dialog">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="14"/>
+        </Style>
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,9"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.48"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource PrimaryTextBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource SecondaryButtonBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="LinkButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0,0,16,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <TextBlock Text="{TemplateBinding Content}" TextDecorations="Underline"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="20">
+            <!-- Header -->
+            <DockPanel Margin="0,0,0,12">
+                <Image x:Name="BrandLogoImage"
+                       Width="40" Height="40" Margin="0,0,12,0"
+                       Visibility="Collapsed"
+                       AutomationProperties.Name="Application Logo"/>
+                <StackPanel>
+                    <TextBlock Text="{Binding BrandName, StringFormat='Support {0} Developer'}"
+                               FontSize="20" FontWeight="SemiBold"
+                               Foreground="{DynamicResource PrimaryTextBrush}"
+                               AutomationProperties.HeadingLevel="Level1"/>
+                    <TextBlock Text="{Binding ApplicationName, StringFormat='For {0}'}"
+                               FontSize="12.5"
+                               Foreground="{DynamicResource SecondaryTextBrush}"/>
+                </StackPanel>
+            </DockPanel>
+
+            <TextBlock Text="{Binding SupportMessage}"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       Margin="0,0,0,14"/>
+
+            <!-- Offline Warning -->
+            <Border Visibility="{Binding ShowOfflineBanner, Converter={StaticResource BoolToVis}}"
+                    Background="{DynamicResource WarningBackgroundBrush}"
+                    BorderBrush="{DynamicResource WarningBorderBrush}"
+                    BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+                <TextBlock Text="Internet connection appears unavailable. Connect to open the provider-hosted checkout page in your browser."
+                           TextWrapping="Wrap" Foreground="{DynamicResource PrimaryTextBrush}"/>
+            </Border>
+
+            <!-- Region & Frequency -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="1. Payment Region" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <WrapPanel Margin="0,0,0,12">
+                        <RadioButton Content="International"
+                                     IsChecked="{Binding IsInternationalSelected}"
+                                     GroupName="RegionGroup"
+                                     Margin="0,0,18,4"
+                                     Foreground="{DynamicResource PrimaryTextBrush}"
+                                     AutomationProperties.Name="International payment region"/>
+                        <RadioButton Content="Bangladesh (BDT)"
+                                     IsChecked="{Binding IsBangladeshSelected}"
+                                     GroupName="RegionGroup"
+                                     Margin="0,0,0,4"
+                                     Foreground="{DynamicResource PrimaryTextBrush}"
+                                     AutomationProperties.Name="Bangladesh BDT payment region"/>
+                    </WrapPanel>
+
+                    <TextBlock Text="2. Support Frequency" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <WrapPanel Margin="0,0,0,10">
+                        <RadioButton Content="One-time"
+                                     IsChecked="{Binding IsOneTimeSelected}"
+                                     IsEnabled="{Binding CanSelectOneTime}"
+                                     GroupName="FreqGroup"
+                                     Margin="0,0,18,4"
+                                     Foreground="{DynamicResource PrimaryTextBrush}"
+                                     AutomationProperties.Name="One-time contribution"/>
+                        <RadioButton Content="Monthly (Recurring)"
+                                     IsChecked="{Binding IsMonthlySelected}"
+                                     IsEnabled="{Binding CanSelectMonthly}"
+                                     GroupName="FreqGroup"
+                                     Margin="0,0,0,4"
+                                     Foreground="{DynamicResource PrimaryTextBrush}"
+                                     AutomationProperties.Name="Monthly recurring contribution"/>
+                    </WrapPanel>
+
+                    <CheckBox Content="I explicitly consent to a monthly recurring contribution billed externally and cancellable anytime via the provider."
+                              IsChecked="{Binding RecurringConsentAcknowledged}"
+                              Visibility="{Binding RequiresRecurringConsent, Converter={StaticResource BoolToVis}}"
+                              Foreground="{DynamicResource PrimaryTextBrush}"
+                              Margin="0,4,0,0"
+                              AutomationProperties.Name="Monthly recurring billing consent"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Amount & Currency -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock Text="3. Select Amount" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Text="Currency:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <ComboBox Width="92"
+                                      ItemsSource="{Binding AvailableCurrencies}"
+                                      SelectedItem="{Binding SelectedCurrency}"
+                                      AutomationProperties.Name="Currency selection"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <ItemsControl ItemsSource="{Binding PresetOptions}" Margin="0,0,0,10">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding Label}"
+                                        Tag="{Binding MajorAmount}"
+                                        Click="PresetButton_Click"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        MinWidth="72"
+                                        Margin="0,0,8,8"
+                                        AutomationProperties.Name="{Binding Label}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Custom amount:" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBox Width="130"
+                                 Padding="6,5"
+                                 Background="{DynamicResource InputBackgroundBrush}"
+                                 Foreground="{DynamicResource PrimaryTextBrush}"
+                                 BorderBrush="{DynamicResource CardBorderBrush}"
+                                 Text="{Binding CustomAmountText, UpdateSourceTrigger=PropertyChanged}"
+                                 IsEnabled="{Binding CanEnterCustomAmount}"
+                                 AutomationProperties.Name="Custom contribution amount"/>
+                        <TextBlock Text="(Disabled for static provider tiers)"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0,0,0"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource SecondaryTextBrush}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CanEnterCustomAmount}" Value="False">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Provider Info -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,4">
+                        <TextBlock Text="{Binding ProviderDisplayName}" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding ProviderStatusText}"
+                                   HorizontalAlignment="Right"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+                    </DockPanel>
+                    <TextBlock Text="{Binding ProviderLimitationText}"
+                               TextWrapping="Wrap"
+                               FontSize="12.5"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding CancellationNoticeText}"
+                               TextWrapping="Wrap"
+                               FontSize="12"
+                               Foreground="{DynamicResource SecondaryTextBrush}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Status / Error Message -->
+            <Border Visibility="{Binding HasStatusMessage, Converter={StaticResource BoolToVis}}"
+                    CornerRadius="6" Padding="10" Margin="0,0,0,12" BorderThickness="1">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsErrorStatus}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource ErrorBorderBrush}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock Text="{Binding StatusMessage}"
+                           TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsErrorStatus}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Border>
+
+            <!-- Privacy & Transparency Notice -->
+            <TextBlock Text="Voluntary contribution only. No purchase is required to use this software, and contributions are not tax-deductible. Checkout occurs externally in your default browser; provider fees and currency conversion may apply."
+                       TextWrapping="Wrap"
+                       FontSize="11.5"
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       Margin="0,0,0,8"/>
+
+            <WrapPanel Margin="0,0,0,16">
+                <Button Content="Privacy Policy"
+                        Style="{StaticResource LinkButtonStyle}"
+                        Visibility="{Binding HasPrivacyLink, Converter={StaticResource BoolToVis}}"
+                        Click="PrivacyLink_Click"/>
+                <Button Content="Terms"
+                        Style="{StaticResource LinkButtonStyle}"
+                        Visibility="{Binding HasTermsLink, Converter={StaticResource BoolToVis}}"
+                        Click="TermsLink_Click"/>
+                <Button Content="Refund &amp; Recurring Info"
+                        Style="{StaticResource LinkButtonStyle}"
+                        Visibility="{Binding HasRefundLink, Converter={StaticResource BoolToVis}}"
+                        Click="RefundLink_Click"/>
+            </WrapPanel>
+
+            <!-- Action Buttons -->
+            <DockPanel LastChildFill="False">
+                <Button x:Name="CancelButton"
+                        DockPanel.Dock="Right"
+                        Content="Cancel"
+                        IsCancel="True"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="CancelButton_Click"
+                        MinWidth="96"
+                        Margin="10,0,0,0"
+                        AutomationProperties.Name="Cancel and close dialog"/>
+                <Button x:Name="ContinueButton"
+                        DockPanel.Dock="Right"
+                        Content="Continue to Secure Checkout"
+                        IsDefault="True"
+                        IsEnabled="{Binding CanContinueCheckout}"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Click="ContinueButton_Click"
+                        AutomationProperties.Name="Continue to Secure Checkout"/>
+            </DockPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

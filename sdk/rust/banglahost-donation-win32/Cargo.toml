@@ -1,0 +1,10 @@
+[package]
+name = "banglahost-donation-win32"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Zero-dependency Win32 High-DPI Light/Dark accessible UI adapter for BanglaHost Universal Donation SDK."
+
+[dependencies]
+banglahost-donation-core = { path = "../banglahost-donation-core" }

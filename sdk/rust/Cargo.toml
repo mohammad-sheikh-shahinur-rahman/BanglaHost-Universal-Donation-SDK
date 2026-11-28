@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = [
+    "banglahost-donation-core",
+    "banglahost-donation-ffi",
+    "banglahost-donation-win32",
+    "banglahost-sample-rust",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["BanglaHost"]
+repository = "https://github.com/mohammad-sheikh-shahinur-rahman/BanglaHost-Universal-Donation-SDK"

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BanglaHost.Donation.Core/BanglaHost.Donation.Core.csproj" />
+  <Project Path="BanglaHost.Donation.Tests/BanglaHost.Donation.Tests.csproj" />
+  <Project Path="BanglaHost.Donation.Wpf/BanglaHost.Donation.Wpf.csproj" />
+  <Project Path="BanglaHost.SampleHost.Wpf/BanglaHost.SampleHost.Wpf.csproj" />
+</Solution>

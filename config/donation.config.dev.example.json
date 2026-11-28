@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "environment": "sandbox",
+  "brand": {
+    "name": "BanglaHost",
+    "support_url": "https://www.patreon.com/BanglaHost",
+    "privacy_policy_url": "https://www.patreon.com/policy/privacy",
+    "terms_url": "https://www.patreon.com/policy/legal",
+    "refund_policy_url": "https://support.patreon.com/hc/en-us/articles/360000148306",
+    "accent_color_hex": "#0067C0",
+    "support_message": "Contributions are voluntary and support BanglaHost desktop software development and maintenance. No purchase is required."
+  },
+  "donation": {
+    "enabled": true,
+    "one_time": true,
+    "monthly": true,
+    "custom_amount": true,
+    "default_currency": "USD",
+    "minimum_amount": 1,
+    "maximum_amount": 500,
+    "preset_amounts_usd": [1, 5, 10, 25, 50],
+    "preset_amounts_bdt": [100, 500, 1000, 2500, 5000]
+  },
+  "providers": {
+    "international": {
+      "enabled": true,
+      "provider": "patreon",
+      "checkout_url": "https://www.patreon.com/BanglaHost",
+      "one_time_checkout_url": "",
+      "supports_one_time": false,
+      "supports_monthly": true,
+      "supports_custom_amount": false,
+      "allowed_domains": [
+        "www.patreon.com",
+        "patreon.com"
+      ],
+      "merchant_approved": true
+    },
+    "bangladesh": {
+      "enabled": false,
+      "provider": "sslcommerz",
+      "checkout_url": "",
+      "session_endpoint_url": "",
+      "supports_one_time": true,
+      "supports_monthly": false,
+      "supports_custom_amount": false,
+      "allowed_domains": [
+        "sandbox.sslcommerz.com",
+        "securepay.sslcommerz.com"
+      ],
+      "merchant_approved": false
+    }
+  }
+}

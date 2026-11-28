@@ -1,0 +1,12 @@
+{
+  "name": "banglahost-donation-serverless",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional Phase 2 serverless session creation and signed webhook verification service for BanglaHost Universal Donation SDK.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

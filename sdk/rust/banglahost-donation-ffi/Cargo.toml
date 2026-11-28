@@ -1,0 +1,14 @@
+[package]
+name = "banglahost-donation-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "C99 ABI FFI shared/static library for BanglaHost Universal Donation SDK."
+
+[lib]
+name = "banglahost_donation_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+banglahost-donation-core = { path = "../banglahost-donation-core" }

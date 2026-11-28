@@ -1,0 +1,42 @@
+name: Windows SDK CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Rust workspace tests and release build
+        working-directory: sdk/rust
+        run: |
+          cargo test --workspace
+          cargo build --workspace --release
+
+      - name: Run .NET & WPF tests
+        working-directory: sdk/dotnet
+        run: |
+          dotnet test BanglaHost.Donation.slnx -c Release
+          dotnet build BanglaHost.SampleHost.Wpf/BanglaHost.SampleHost.Wpf.csproj -c Release --no-restore
+
+      - name: Run Serverless unit tests
+        working-directory: sdk/serverless
+        run: node --test test/*.test.mjs

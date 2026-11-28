@@ -1,0 +1,30 @@
+<Window x:Class="BanglaHost.SampleHost.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BanglaHost Sample Desktop App"
+        Width="680" Height="420"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Help">
+                <MenuItem Header="_Support Developer..." Click="SupportDeveloper_Click"/>
+                <MenuItem Header="_Export Sanitized Diagnostics" Click="ExportDiagnostics_Click"/>
+            </MenuItem>
+        </Menu>
+        <StackPanel Margin="24" VerticalAlignment="Center">
+            <TextBlock Text="BanglaHost Sample Desktop Software" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <TextBlock Text="Demonstrates reusable integration of BanglaHost Universal Donation SDK with Light/Dark theme selection and privacy-safe diagnostics."
+                       TextWrapping="Wrap" Margin="0,0,0,18"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <TextBlock Text="Dialog Theme:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox x:Name="ThemeCombo" Width="140" SelectedIndex="0">
+                    <ComboBoxItem Content="System"/>
+                    <ComboBoxItem Content="Light"/>
+                    <ComboBoxItem Content="Dark"/>
+                </ComboBox>
+                <Button Content="Support Developer" Margin="16,0,0,0" Padding="16,8" Click="SupportDeveloper_Click"/>
+            </StackPanel>
+            <TextBlock x:Name="LastOutcomeText" Text="No checkout opened yet." Foreground="#525866" TextWrapping="Wrap"/>
+        </StackPanel>
+    </DockPanel>
+</Window>
